@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanwha Eagles Room</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  img {
+    max-width: 100vw; max-height: 100vh; max-height: 100dvh;
+    object-fit: contain; display: block;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<img id="pic" src="image.jpg" alt="">
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+<script>
+  var audio = document.getElementById('song');
+  // 화면 아무 곳이나 누르면 재생 / 다시 누르면 정지
+  document.body.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().catch(function () {});
+    } else {
+      audio.pause();
+      audio.currentTime = 0; // 다시 누르면 처음부터
+    }
+  });
+</script>
+</body>
+</html>
